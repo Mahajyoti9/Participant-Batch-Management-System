@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Add Batch</title>
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+	<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Add New Batch</h4>
+        </div>
+        <div class="card-body">
+			<h2>Add New Batch</h2>
+			<form action="addBatch" method="post">
+				
+				<div class="mb-3">
+					<label class="form-control" class="form-label">Batch Name:</label>
+					<input type="text" name="batchName" class="form-control" placeholder="Enter batch name" required>
+				</div>
+				
+				<div class="mb-3">
+					<label class="form-control" class="form-label">Description:</label>
+					<input type="text" name="batchDesc" class="form-control" placeholder="Enter Description" required>
+				</div>
+				
+				<button type="submit" class="btn btn-success">Add Batch</button>
+			</form>
+		</div>
+	</div>
+	<!-- Message area -->
+    <div id="message" class="mt-3"></div>
+</div>
+
+<script>
+    // Function to read URL query params
+    const urlParams = new URLSearchParams(window.location.search);
+    const success = urlParams.get('success');
+    const error = urlParams.get('error');
+
+    if (success) {
+        document.getElementById("message").innerHTML = 
+            `<div class="alert alert-success">${success}</div>`;
+            
+        let alertBox = document.getElementById("message");
+        alertBox.style.display = "block";
+
+        // Auto-hide after 3 seconds
+        setTimeout(() => {
+            alertBox.classList.add("fade-out");
+        }, 3000);
+
+        // Remove from DOM after fade
+        setTimeout(() => {
+            alertBox.style.display = "none";
+        }, 4000);
+        
+    } else if (error) {
+        document.getElementById("message").innerHTML = 
+            `<div class="alert alert-danger">${error}</div>`;
+            
+        let alertBox = document.getElementById("message");
+        alertBox.style.display = "block";
+
+        setTimeout(() => {
+            alertBox.classList.add("fade-out");
+        }, 3000);
+        setTimeout(() => {
+            alertBox.style.display = "none";
+        }, 4000);
+    }
+</script>
+</body>
+</html>
